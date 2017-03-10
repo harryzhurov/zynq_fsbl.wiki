@@ -1,4 +1,4 @@
-## SCU, MMU, Cache
+## Инвалидация SCU, MMU, L1 Caches
 
 Первое - SCU Invalidate All Rregisters in Secure State Register. Инвалидация всех ways на уровне SCU.
 ```asm
