@@ -1,5 +1,7 @@
 ## Включение SCU, MMU, L1 Caches
 
+Первым делом включается `SCU`.
+
 ```asm
     /*set scu enable bit in scu*/
     ldr	r7, =0xf8f00000
