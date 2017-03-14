@@ -35,7 +35,7 @@ TTB (Translation Table Base) Address занимает биты `31:x`, где `x
 >
 >N can take any value from 0 to 7, that is, from 0b000 to 0b111. When N has its reset value of 0, the translation table base is compatible with ARMv5 and ARMv6.
 
-Значение по умолчанию `TTBCR.N` равно `0`, что соответствует `x = 14`? т.е. младшие 14 разрядов под биты адреса не используются и при формировании значения адреса предполагаются равными 0. Это даёт возможность использовать младщие биты для конфигурирования свойств `MMU`.
+Значение по умолчанию `TTBCR.N` равно `0`, что соответствует `x = 14`, т.е. младшие 14 разрядов под биты адреса не используются и при формировании значения адреса предполагаются равными 0. Это даёт возможность использовать младщие биты для конфигурирования свойств `MMU`.
 
 Остальные поля регистра `TTBR`:
 
@@ -61,21 +61,12 @@ TTB (Translation Table Base) Address занимает биты `31:x`, где `x
 >
 >The effect of this bit is IMPLEMENTATION DEFINED. If the translation table implementation does not include any IMPLEMENTATION DEFINED features this bit is UNK/SBZP.
 >
->**S, bit[1] **
+>**S, bit[1]**
 >
 >Shareable bit. Indicates the Shareable attribute for the memory associated with the translation table walks: 
 >
 >* 0 Non-shareable 
 >* 1 Shareable.
->
->**C, bit[0], ARMv7-A without Multiprocessing Extensions **
->
->Cacheable bit. Indicates whether the translation table walk is to Inner Cacheable memory. 
->
->* 0 Inner Non-cacheable 
->* 1 Inner Cacheable. 
->
->For regions marked as Inner Cacheable, it is IMPLEMENTATION DEFINED whether the read has the Write-Through, Write-Back no Write-Allocate, or Write-Back Write-Allocate attribute.
 >
 >**IRGN, bits[6, 0], in an implementation that includes the Multiprocessing Extensions** 
 >
@@ -86,4 +77,13 @@ TTB (Translation Table Base) Address занимает биты `31:x`, где `x
 >* 0b10 Normal memory, Inner Write-Through Cacheable. 
 >* 0b11 Normal memory, Inner Write-Back no Write-Allocate Cacheable.
 
+Таким образом, значение `0x5B` == 0`b01011011` соответствует значениям полей:
+
+| Name |  Value | Description |
+|------|--------|-------------|
+| IRGN | 0b11   | Normal memory, Inner Write-Back no Write-Allocate Cacheable.|
+| S    | 1      | Shareable |     
+| IMP  | 0      | MMU not include any IMPLEMENTATION DEFINED features |
+| RGN  | 0b11   | Normal memory, Outer Write-Back no Write-Allocate Cacheable.|
+| NOS  | 0      | Outer Shareable |
 
