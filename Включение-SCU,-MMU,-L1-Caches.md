@@ -87,3 +87,12 @@ TTB (Translation Table Base) Address занимает биты `31:x`, где `x
 | RGN  | 0b11   | Normal memory, Outer Write-Back no Write-Allocate Cacheable.|
 | NOS  | 0      | Outer Shareable |
 
+Затем идёт настройка `MMU domain`:
+
+```asm
+    mvn	r0,#0				/* Load MMU domains -- all ones=manager */
+    mcr	p15,0,r0,c3,c0,0
+```
+
+Тут всё ясно из комментария.
+
