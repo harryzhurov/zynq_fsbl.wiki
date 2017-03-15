@@ -93,6 +93,41 @@ TTB (Translation Table Base) Address занимает биты `31:x`, где `x
     mvn	r0,#0				/* Load MMU domains -- all ones=manager */
     mcr	p15,0,r0,c3,c0,0
 ```
-
 Тут всё ясно из комментария.
 
+Следующий ход - включение `MMU` и обоих кэшей:
+
+```asm
+    /* Enable mmu, icahce and dcache */
+    ldr	r0,=CRValMmuCac
+    mcr	p15,0,r0,c1,c0,0		/* Enable cache and MMU */
+    dsb					/* dsb	allow the MMU to start up */
+    isb					/* isb	flush prefetch buffer */
+```
+
+Здесь в `SCTRL` (это CP15 c1, c0) загружается значение `0x1005`, что соответствует установке битов `I` (кэш инстнукций), `C` (кэш данных и унифицированный кэш) и `M` (`MMU`). Согласно документации:
+
+>**In ARMv7:**
+>
+>* **SCTLR.C** enables or disables all data and unified caches for data accesses, across all levels of cache visible to the processor. It is IMPLEMENTATION DEFINED whether it also enables or disables the use of unified caches for instruction accesses.
+>
+>* **SCTLR.I** enables or disables all instruction caches, across all levels of cache visible to the processor.
+
+Т.е. биты включения/выключения кэшей работают глобально "сквозь" все уровни кэшей.
+
+Иницализация `ACTL`.
+
+```asm
+    /* Write to ACTLR */
+    mrc	p15, 0, r0, c1, c0, 1		/* Read ACTLR*/
+    orr	r0, r0, #(0x01 << 6)		/* set SMP bit */
+    orr	r0, r0, #(0x01 )		/* Cache/TLB maintenance broadcast */
+    mcr	p15, 0, r0, c1, c0, 1		/* Write ACTLR*/
+```
+
+Этот код устанавливает в регистре `ACTRL` Cortex-A9 биты `SMP` и `FW`.
+
+|  Name |  Description |
+|-------|--------------|
+|`SMP`  | Signals if the Cortex-A9 processor is taking part in coherency or not. In uniprocessor configurations, if this bit is set, then Inner Cacheable Shared is treated as Cacheable. The reset value is zero.| 
+| `FW`  | Cache and TLB maintenance broadcast:<ul><li>0 Disabled. This is the reset value.</li><li>1 Enabled.</li></ul>RAZ/WI if only one Cortex-A9 processor is present.|
