@@ -21,3 +21,11 @@
 
     bx	lr
 ```
+Действия в первой части понятны из комментариев. Во второй части:
+
+| Instruction | Register | Description |
+|-------------|----------|-------------|
+| mcr	p15, 0, r2, c9, c12, 3 | PMOVSR | Overflow Flag Status Register. Запись `0x80000000`<br>сбрасывает бит `C`, который является флагом<br>переполнения счётчика циклов (Cycle Counter) | 
+| mcr	p15, 0, r2, c9, c12, 0 | PMCR | Performance Monitor Control Register. Запись `0xd` означает:<ul><li>E: All counters enabled</li><li>C: Cycle counter reset</li><li>D: Cycle counter clock divider, 1 = PMCCNTR counts once<br>every 64 cycles, 0 = PMCCNTR counts every clock cycle</li></ul>|
+| mcr	p15, 0, r2, c9, c12, 1 | PMCNTENSET | Performance Monitors Count Enable Set register.<br>Запись значения `0x80000000` устанавливает бит `C`,<br>который включает `PMCCONTR` cycle counter.|
+
