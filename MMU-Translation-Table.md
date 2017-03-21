@@ -6,7 +6,7 @@
 
 |  Entry Address Offset  | Value        | Destination   | Description |
 |------------------------|--------------|---------------|-------------|
-|`0x00000000-0x00000fff` | `SA + 0x15de6` | 0x00000000-0x3fffffff: DDR         | S=b1 TEX=b101 AP=b11, Domain=b1111, C=b0, B=b1 |
-|`0x00001000-0x000013ff` | `SA + 0x00с02` | 0x40000000-0x7fffffff: FPGA Slave0 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
-|`0x00001400-0x000017ff` | `SA + 0x00с02` | 0x80000000 - 0xbfffffff: FPGA Slave1 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
-|`0x00001800-0x000019ff` | `SA + 0x00000` | 0xc0000000 - 0xdfffffff: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00000000-0x00000fff` | `SA + 0x15de6` | `0x00000000-0x3fffffff`: DDR         | S=b1 TEX=b101 AP=b11, Domain=b1111, C=b0, B=b1 |
+|`0x00001000-0x000013ff` | `SA + 0x00с02` | `0x40000000-0x7fffffff`: FPGA Slave0 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
+|`0x00001400-0x000017ff` | `SA + 0x00с02` | `0x80000000-0xbfffffff`: FPGA Slave1 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
+|`0x00001800-0x000019ff` | `SA + 0x00000` | `0xc0000000-0xdfffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
