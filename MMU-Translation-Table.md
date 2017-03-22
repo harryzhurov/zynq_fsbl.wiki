@@ -24,7 +24,9 @@
 
 ### Расшифровка атрибутов
 
-| Name     | Full Name | Description |
+| ID       |  Name     | Description |
 |----------|-----------|-------------|
-| S        | Shareable | Регион доступен не только ядру, но и другим агентам (например, другому ядру). <ul><li>1 = Shareable</li><li>0 = Non-shariable</li></ul>  |
-
+| `S`        | Shareable | Регион доступен не только ядру, но и другим агентам (например, другому ядру). <ul><li>1 = Shareable</li><li>0 = Non-shareable</li></ul>  |
+| `C`        | Cacheable | Регион кэшируем. В сочетании со значением атрибута `TEX` относится к внутреннему или внешнему кэшу (Inner-Cacheable, Outer-Cacheable).<ul><li>1 = Cacheable</li><li>0 = Non-shareable</li></ul>  |
+| `B`        | Bufferable | Регион буферируем. Имеет смысл при запросах ядра на запись.<ul><li>1 = Bufferable</li><li>0 = Non-bufferable</li></ul>  |
+| `TEX`      | Type extension | Атрибут (вместе с атрибутами `C`, `B` и частично `S`) задаёт модель памяти (Memory Ordering). Полный перечень вариантов описан в документации, тут приведено описание только используемых случаев.<ul><li>`000`:<ul><li>`C`= 0; `B` = 0: Strong-ordered</li><li>`C`= 0; `B` = 1: Shareable Device</li><li>`C`= 1; `B` = 0: Normal, Outer and Inner Write-Through, no Write-Allocate</li><li>`C`= 1; `B` = 1: Normal, Outer and Inner Write-Back, no Write-Allocate</li></ul></li></ul> |
