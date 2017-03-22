@@ -22,3 +22,9 @@
 |`0x00003f80-0x00003ffb` | 31  | `SA + 0x00000` | `0xfe000000-0xffefffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
 |`0x00003ffc-0x00003fff` | 1  | `SA + 0x04c0e` | `0xfff00000-0xffffffff`: 256K OCM | S=b0 TEX=b100 AP=b11, Domain=b0, C=b1, B=b1 |
 
+### Расшифровка атрибутов
+
+| Name     | Full Name | Description |
+|----------|-----------|-------------|
+| S        | Shareable | Регион доступен не только ядру, но и другим агентам (например, другому ядру). <ul><li>1 = Shareable</li><li>0 = Non-shariable</li></ul>  |
+
