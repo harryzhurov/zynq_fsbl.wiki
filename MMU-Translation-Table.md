@@ -4,12 +4,21 @@
 
 Ниже приведено распределение значений атрибутов по адресам секции. В столбце `Address` указаны смещения, т.е реальный физический адрес элемента таблицы получается получается путём прибавления смещения к базовому адресу таблицы. `SA` - Section Address, адрес секции, у каждого последующего элемента таблицы `SA` равен адресу из предыдущего элемента + `0x100000` (1MB - т.е. на размер секции).
 
-|  Entry Address Offset  | Value        | Destination   | Description |
-|------------------------|--------------|---------------|-------------|
-|`0x00000000-0x00000fff` | `SA + 0x15de6` | `0x00000000-0x3fffffff`: OCRAM/DDR   | S=b1 TEX=b101 AP=b11, Domain=b1111, C=b0, B=b1 |
-|`0x00001000-0x00001fff` | `SA + 0x00с02` | `0x40000000-0x7fffffff`: FPGA Slave0 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
-|`0x00002000-0x00002fff` | `SA + 0x00с02` | `0x80000000-0xbfffffff`: FPGA Slave1 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
-|`0x00003000-0x000037ff` | `SA + 0x00000` | `0xc0000000-0xdfffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
-|`0x00003800-0x0000380b` | `SA + 0x00c06` | `0xe0000000-0xe02fffff`: MMRs    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
-|`0x0000380c-0x0000383f` | `SA + 0x00000` | `0xe0300000-0xe0ffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|  Entry Address Offset  | Sections | Value        | Destination   | Description |
+|------------------------|------|--------------|---------------|-------------|
+|`0x00000000-0x00000fff` | 1024 | `SA + 0x15de6` | `0x00000000-0x3fffffff`: OCRAM/DDR   | S=b1 TEX=b101 AP=b11, Domain=b1111, C=b0, B=b1 |
+|`0x00001000-0x00001fff` | 1024 | `SA + 0x00с02` | `0x40000000-0x7fffffff`: FPGA Slave0 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
+|`0x00002000-0x00002fff` | 1024 | `SA + 0x00с02` | `0x80000000-0xbfffffff`: FPGA Slave1 | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b0 |
+|`0x00003000-0x000037ff` | 512  | `SA + 0x00000` | `0xc0000000-0xdfffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00003800-0x0000380b` |  3   | `SA + 0x00c06` | `0xe0000000-0xe02fffff`: MMRs    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
+|`0x0000380c-0x0000383f` | 13   | `SA + 0x00000` | `0xe0300000-0xe0ffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00003840-0x0000387f` | 16   | `SA + 0x00c06` | `0xe1000000-0xe1ffffff`: NAND    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
+|`0x00003880-0x000038ff` | 32   | `SA + 0x00c06` | `0xe2000000-0xe3ffffff`: NOR    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
+|`0x00003900-0x0000397f` | 32   | `SA + 0x00c06` | `0xe4000000-0xe5ffffff`: SRAM    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
+|`0x00003980-0x00003dff` | 288  | `SA + 0x00000` | `0xe6000000-0xf7ffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00003e00-0x00003e3f` | 16   | `SA + 0x00c06` | `0xf8000000-0xf8ffffff`: APB Peripherals    | S=b0 TEX=b000 AP=b11, Domain=b0, C=b0, B=b1 |
+|`0x00003e40-0x00003eff` | 48  | `SA + 0x00000` | `0xf9000000-0xfbffffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00003f00-0x00003f7f` | 32  | `SA + 0x00c0a` | `0xfc000000 - 0xfdffffff`: Linear QSPI | S=b0 TEX=b000 AP=b11, Domain=b0, C=b1, B=b0 |
+|`0x00003f80-0x00003ffb` | 31  | `SA + 0x00000` | `0xfe000000-0xffefffff`: Reserved    | S=b0 TEX=b000 AP=b00, Domain=b0, C=b0, B=b0 |
+|`0x00003ffc-0x00003fff` | 1  | `SA + 0x04c0e` | `0xfff00000-0xffffffff`: 256K OCM | S=b0 TEX=b100 AP=b11, Domain=b0, C=b1, B=b1 |
 
