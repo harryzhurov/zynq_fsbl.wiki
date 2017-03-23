@@ -43,7 +43,7 @@
 
 ### Резюме
 
-Все домены в данной программе установлены в режим `Manager`, то доступ к ним разрешён безотносительно к значениям атрибутов `AP`, указанных в дескрипторах секций.
+Все домены в данной программе установлены в режим `Manager`, поэтому доступ к ним разрешён безотносительно к значениям атрибутов `AP`, указанных в дескрипторах секций.
 
 В вышеописанной таблице все регионы (секции) памяти описаны с использованием следующего набора значений (приведена только часть, описывающая свойства секции, без адреса:
 
@@ -51,4 +51,5 @@
 |-----------|------------|-------------|-------------|
 | `0x15de6` | `S=b1`<br>`TEX=b101`<br>`AP=b11`<br>`Domain=b1111`<br>`C=b01`<br>`B=b1` | Память является<ul><li>`Normal`</li><li>`Inner`: `Write-Back`, no `Write-Allocate`</li><li>`Outer`: `Write-Back`, `Write-Allocate`</li></ul>  | OCR/DDR |
 | `0x00000` | `S=b0`<br>`TEX=b000`<br>`AP=b00`<br>`Domain=b0`<br>`C=b0`<br>`B=b0` | Память является `Strongly-ordered` | Reserved |
-| `0x00c02` | `S=b0`<br>`TEX=b000`<br>`AP=b11`<br>`Domain=b0`<br>`C=b0`<br>`B=b0` | Память является `Strongly-ordered'  | <ul><li>FPGA Slave0</li><li>FPGA Slave1</li><li></li></ul> |
+| `0x00c02` | `S=b0`<br>`TEX=b000`<br>`AP=b11`<br>`Domain=b0`<br>`C=b0`<br>`B=b0` | Память является `Strongly-ordered`  | <ul><li>`FPGA Slave0`</li><li>`FPGA Slave1`</li></ul> |
+| `0x00c06` | `S=b0`<br>`TEX=b000`<br>`AP=b11`<br>`Domain=b0`<br>`C=b0`<br>`B=b1` | Память является `Device`  | Memory mapped devices:<ul><li>`UART`</li><li>`USB`</li><li>`IIC`</li><li>`SPI`</li><li>`CAN`</li><li>`GEM`</li><li>`GPIO`</li><li>`QSPI`</li><li>`SD`</li><li>`NAND`</li><li>`NOR`</li><li>`APB Peripherals`</li></ul> |
