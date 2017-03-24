@@ -47,7 +47,7 @@
 
 В вышеописанной таблице все регионы (секции) памяти описаны с использованием следующего набора значений (приведена только часть, описывающая свойства секции, без адреса:
 
-|  Value    | Attributes | Description | Memory Type |
+|  Value    | Attributes | Description | Device |
 |-----------|------------|-------------|-------------|
 | `0x15de6` | `S=b1`<br>`TEX=b101`<br>`AP=b11`<br>`Domain=b1111`<br>`C=b1`<br>`B=b1` | Память является:<ul><li>`Normal`</li><li>`Inner`: `Write-Back`, no `Write-Allocate`</li><li>`Outer`: `Write-Back`, `Write-Allocate`</li></ul>  | OCR/DDR |
 | `0x00000` | `S=b0`<br>`TEX=b000`<br>`AP=b00`<br>`Domain=b0`<br>`C=b0`<br>`B=b0` | Память является `Strongly-ordered` | Reserved |
