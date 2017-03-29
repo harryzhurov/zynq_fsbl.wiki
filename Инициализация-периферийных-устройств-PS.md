@@ -86,9 +86,47 @@ unsigned long ps7_pll_init_data_3_0[] = {
 
 При применении этой "инструкции" про указанном адресу будет записано число `0xdf0d` в младшие 16 бит регистра, старшие 16 бит останутся без изменений, это обеспечивается применением маски - обновляются только те биты, в позиции которых в значении маски стоят 1. В данном конкретном случае осуществляется запись в регистр `SCLR_UNLOCK` специального кода, который разблокирует доступ по записи к группе регистров `sclr`.
 
-Для удобства в комментариях к инструкциям поясняется, какие биты, флаги, поля регистров модифицируются.
+Остальные инструкции генерируются аналогично. Для удобства в комментариях к инструкциям поясняется, какие биты, флаги, поля регистров модифицируются.
 
 Размер файла `ps7_init.c` достаточно большой (более полумегабайта), но страшного в этом ничего нет - львиную долю этого объёма занимаются массивы инструкций и комментарии к ним, а таких массивов там полтора десятка: три ревизии, для каждой инициализация  MIO, PLL, Clock, DDR, Peripherals.
 
 #### Загрузка
 
+Весь процесс инициализации сводится к выполнению инструкций из массивов:
+```C
+int
+ps7_init() 
+{
+  // Get the PS_VERSION on run time
+  unsigned long si_ver = ps7GetSiliconVersion ();
+  int ret;
+
+  // инициализация указателей на массивы инструкций
+  // в соответствии с ревизией кристалла
+  // ...  
+  // ...  
+  // ...  
+
+  // MIO init
+  ret = ps7_config (ps7_mio_init_data);  
+  if (ret != PS7_INIT_SUCCESS) return ret;
+
+  // PLL init
+  ret = ps7_config (ps7_pll_init_data); 
+  if (ret != PS7_INIT_SUCCESS) return ret;
+
+  // Clock init
+  ret = ps7_config (ps7_clock_init_data);
+  if (ret != PS7_INIT_SUCCESS) return ret;
+
+  // DDR init
+  ret = ps7_config (ps7_ddr_init_data);
+  if (ret != PS7_INIT_SUCCESS) return ret;
+
+  // Peripherals init
+  ret = ps7_config (ps7_peripherals_init_data);
+  if (ret != PS7_INIT_SUCCESS) return ret;
+  //xil_printf ("\n PCW Silicon Version : %d.0", pcw_ver);
+  return PS7_INIT_SUCCESS;
+}
+```
